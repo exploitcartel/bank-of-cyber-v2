@@ -1,0 +1,227 @@
+/*
+Theme Name: Bank of Cyber
+Description: Fake demo banking theme for CTF / security-training labs. Light, open color palette.
+Author: Bank of Cyber Labs
+Version: 1.0
+*/
+
+:root {
+  --boc-blue: #1e5fbf;
+  --boc-blue-dark: #164a94;
+  --boc-blue-light: #eaf2fd;
+  --boc-teal: #17b3a3;
+  --boc-bg: #f6f9ff;
+  --boc-white: #ffffff;
+  --boc-text: #1c2b3a;
+  --boc-muted: #5c6b7a;
+  --boc-border: #dfe8f7;
+  --boc-success: #1fa971;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--boc-bg);
+  color: var(--boc-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+a { color: var(--boc-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.boc-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.boc-header {
+  background: var(--boc-white);
+  border-bottom: 1px solid var(--boc-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.boc-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.boc-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--boc-blue-dark);
+}
+.boc-logo svg { width: 30px; height: 30px; }
+.boc-nav { display: flex; gap: 28px; }
+.boc-nav a { color: var(--boc-text); font-weight: 600; font-size: 0.95rem; }
+.boc-nav a:hover { color: var(--boc-blue); text-decoration: none; }
+.boc-cta {
+  background: var(--boc-blue);
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.boc-cta:hover { background: var(--boc-blue-dark); text-decoration: none; }
+
+/* Hero */
+.boc-hero {
+  background: linear-gradient(135deg, var(--boc-blue-light) 0%, #ffffff 60%);
+  padding: 80px 24px;
+}
+.boc-hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+.boc-hero h1 {
+  font-size: 2.6rem;
+  line-height: 1.2;
+  margin: 0 0 18px;
+  color: var(--boc-blue-dark);
+}
+.boc-hero p { color: var(--boc-muted); font-size: 1.1rem; margin-bottom: 28px; }
+.boc-hero-card {
+  background: var(--boc-white);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 20px 45px rgba(30, 95, 191, 0.12);
+  border: 1px solid var(--boc-border);
+}
+.boc-hero-card .balance-label { color: var(--boc-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.boc-hero-card .balance-amount { font-size: 2.1rem; font-weight: 800; color: var(--boc-blue-dark); margin: 6px 0 18px; }
+.boc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--boc-blue-light);
+  color: var(--boc-blue-dark);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.boc-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* Buttons */
+.boc-btn {
+  display: inline-block;
+  background: var(--boc-blue);
+  color: #fff;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.boc-btn:hover { background: var(--boc-blue-dark); text-decoration: none; }
+.boc-btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--boc-blue);
+  padding: 11px 24px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 2px solid var(--boc-blue);
+}
+.boc-btn-outline:hover { background: var(--boc-blue-light); text-decoration: none; }
+
+/* Feature grid */
+.boc-features {
+  padding: 70px 24px;
+  background: var(--boc-white);
+}
+.boc-features h2 { text-align: center; font-size: 2rem; color: var(--boc-blue-dark); margin-bottom: 40px; }
+.boc-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.boc-feature-card {
+  border: 1px solid var(--boc-border);
+  border-radius: 16px;
+  padding: 28px;
+  background: var(--boc-bg);
+}
+.boc-feature-card .icon {
+  width: 48px; height: 48px;
+  background: var(--boc-blue-light);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  color: var(--boc-blue);
+}
+.boc-feature-card .icon svg { width: 22px; height: 22px; }
+.boc-feature-card h3 { margin: 0 0 8px; color: var(--boc-text); }
+.boc-feature-card p { color: var(--boc-muted); margin: 0; font-size: 0.95rem; }
+
+/* Generic content page */
+.boc-page {
+  padding: 60px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 50vh;
+}
+.boc-page h1 { color: var(--boc-blue-dark); }
+
+/* Forms (login/register/transfer) */
+.boc-form-wrap {
+  max-width: 420px;
+  margin: 60px auto;
+  background: var(--boc-white);
+  border: 1px solid var(--boc-border);
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 20px 45px rgba(30, 95, 191, 0.08);
+}
+.boc-form-wrap h1 { font-size: 1.5rem; color: var(--boc-blue-dark); margin-top: 0; }
+.boc-field { margin-bottom: 18px; }
+.boc-field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: var(--boc-text); }
+.boc-field input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--boc-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--boc-bg);
+}
+.boc-field input:focus { outline: 2px solid var(--boc-blue); background: #fff; }
+.boc-form-wrap .boc-btn { width: 100%; }
+.boc-muted-link { text-align: center; margin-top: 16px; font-size: 0.9rem; color: var(--boc-muted); }
+
+/* Footer */
+.boc-footer {
+  background: var(--boc-blue-dark);
+  color: #d8e6fb;
+  padding: 40px 24px;
+  margin-top: 40px;
+}
+.boc-footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+}
+.boc-footer a { color: #d8e6fb; }
+.boc-footer small { color: #9fb6da; display: block; margin-top: 10px; }
+
+@media (max-width: 800px) {
+  .boc-hero-inner { grid-template-columns: 1fr; }
+  .boc-feature-grid { grid-template-columns: 1fr; }
+  .boc-nav { display: none; }
+}

@@ -1,0 +1,85 @@
+# wp2shell lab — Bank of Cyber
+# Stock WordPress + MySQL, no plugins, real unmodified core.
+#
+# WP_TAG selects the image: 6.9.4 = vulnerable (default), 7.0.2 = patched.
+#   WP_TAG=6.9.4 docker compose up -d    # vulnerable target
+#   WP_TAG=7.0.2 docker compose up -d    # patched, for diffing/verifying the fix
+#
+# The DB user gets the mysql-image default (ALL ON wordpress.*), which excludes the
+# global FILE privilege — this models a normal/managed host, where the chain is a
+# read-only SQLi rather than a straight into-outfile webshell drop.
+#
+# ⚠️ Isolated lab use only. wp2shell (CVE-2026-63030 + CVE-2026-60137) is being
+#    actively exploited in the wild — do not publish this port to the open internet.
+
+name: bank-of-cyber
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: rootpw
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "--silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:${WP_TAG:-6.9.4}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WP_PORT:-80}:80"
+    extra_hosts:
+      - "bank-of-cyber.com:127.0.0.1"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      # Site URL follows whatever Host header the browser sends. This means
+      # the lab works correctly no matter which IP/port students use to
+      # reach it, and avoids the classic wp_home/siteurl redirect-loop bug.
+      WORDPRESS_CONFIG_EXTRA: |
+        if (isset($$_SERVER['HTTP_HOST'])) {
+          define('WP_HOME', 'http://' . $$_SERVER['HTTP_HOST']);
+          define('WP_SITEURL', 'http://' . $$_SERVER['HTTP_HOST']);
+        }
+    volumes:
+      - wp_data:/var/www/html
+      - ./themes/bank-of-cyber:/var/www/html/wp-content/themes/bank-of-cyber
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/wp-login.php"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  # One-shot setup: installs WP non-interactively, activates the Bank of Cyber
+  # theme, and creates the fake About/Contact pages. Exits when done.
+  setup:
+    image: wordpress:cli
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ./themes/bank-of-cyber:/var/www/html/wp-content/themes/bank-of-cyber
+      - ./setup/setup.sh:/setup.sh
+    entrypoint: ["sh", "/setup.sh"]
+
+volumes:
+  db_data:
+  wp_data:
